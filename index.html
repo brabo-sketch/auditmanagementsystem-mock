@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IA Connect | Audit Management System Mock</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="waffle">▦</div>
+    <div class="brand">SharePoint</div>
+    <div class="site-search"><span>⌕</span><input id="globalSearch" placeholder="Search this audit site" /></div>
+    <div class="user">JT</div>
+  </div>
+
+  <nav class="nav">
+    <div class="mark">IA</div>
+    <button class="nav-link active" data-view="home">Home</button>
+    <button class="nav-link" data-view="universe">Audit Universe</button>
+    <button class="nav-link" data-view="plan">Annual Plan</button>
+    <button class="nav-link" data-view="engagements">Engagements</button>
+    <button class="nav-link" data-view="findings">Findings</button>
+    <button class="nav-link" data-view="actions">Action Plans</button>
+    <button class="nav-link" data-view="reports">Reports</button>
+    <button class="nav-link" data-view="admin">Admin</button>
+  </nav>
+
+  <main>
+    <section id="home" class="view active">
+      <div class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Internal Audit Management System</p>
+          <h1>IA Connect</h1>
+          <p>One workspace for audit planning, engagement execution, findings, action plans, follow-up, and reporting.</p>
+          <div class="hero-actions">
+            <button class="primary" data-jump="engagements">Open Engagement Workspace</button>
+            <button class="secondary" data-jump="findings">View Findings Register</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <button class="tile" data-jump="universe"><span>🗂️</span><b>Audit Universe</b><small>Risk-rated auditable areas</small></button>
+        <button class="tile" data-jump="plan"><span>📅</span><b>Annual Plan</b><small>Planned vs actual status</small></button>
+        <button class="tile" data-jump="engagements"><span>🧭</span><b>Engagements</b><small>Planning to reporting</small></button>
+        <button class="tile" data-jump="findings"><span>⚠️</span><b>Findings</b><small>Issues and ratings</small></button>
+        <button class="tile" data-jump="actions"><span>✅</span><b>Action Plans</b><small>Owners and due dates</small></button>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="kpi"><span>Total Auditable Areas</span><strong id="kpiUniverse">0</strong><em>Across operations, finance, IT, supply chain, stores</em></div>
+        <div class="kpi"><span>Active Engagements</span><strong id="kpiEngagements">0</strong><em>Ongoing audit workspaces</em></div>
+        <div class="kpi danger"><span>High/Critical Findings</span><strong id="kpiHighFindings">0</strong><em>Needs management attention</em></div>
+        <div class="kpi warn"><span>Overdue Actions</span><strong id="kpiOverdue">0</strong><em>Past target completion date</em></div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head"><h2>Executive Audit Dashboard</h2><span>Mock data</span></div>
+          <div id="chartBars" class="bars"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Recent Activity</h2><span>Simulated audit trail</span></div>
+          <div id="activityList" class="activity"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="universe" class="view">
+      <div class="page-head"><div><p class="eyebrow">Module</p><h1>Audit Universe</h1><p>Risk-rated inventory of auditable entities, processes, and systems.</p></div><button class="primary small">+ Add Auditable Area</button></div>
+      <div class="filters"><input id="universeSearch" placeholder="Search area, owner, risk theme..."/><select id="riskFilter"><option value="">All risk ratings</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select><select id="functionFilter"><option value="">All functions</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>Auditable Area</th><th>Function</th><th>Owner</th><th>Risk</th><th>Last Audit</th><th>Next Coverage</th><th>Status</th></tr></thead><tbody id="universeTable"></tbody></table></div>
+    </section>
+
+    <section id="plan" class="view">
+      <div class="page-head"><div><p class="eyebrow">Module</p><h1>Annual Audit Plan</h1><p>Plan status, quarter, budgeted hours, and linkage to the audit universe.</p></div><button class="primary small">+ Add Plan Item</button></div>
+      <div id="planBoard" class="kanban"></div>
+    </section>
+
+    <section id="engagements" class="view">
+      <div class="page-head"><div><p class="eyebrow">Module</p><h1>Engagement Workspace</h1><p>From planning memo to walkthrough, ELRA, audit program, fieldwork, and report issuance.</p></div><button class="primary small">+ New Engagement</button></div>
+      <div class="engagement-layout">
+        <div class="cards" id="engagementCards"></div>
+        <div class="panel detail" id="engagementDetail"></div>
+      </div>
+    </section>
+
+    <section id="findings" class="view">
+      <div class="page-head"><div><p class="eyebrow">Module</p><h1>Findings Register</h1><p>Criteria, condition, cause, risk/effect, recommendation, owner, and rating.</p></div><button class="primary small">+ Draft Finding</button></div>
+      <div class="filters"><input id="findingSearch" placeholder="Search findings..."/><select id="ratingFilter"><option value="">All ratings</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select><select id="findingStatusFilter"><option value="">All statuses</option><option>Draft</option><option>For Management Response</option><option>Agreed</option><option>Closed</option></select></div>
+      <div id="findingList" class="finding-list"></div>
+    </section>
+
+    <section id="actions" class="view">
+      <div class="page-head"><div><p class="eyebrow">Module</p><h1>Management Action Plan Tracker</h1><p>Track agreed actions, accountability, due dates, validation, and closure.</p></div><button class="primary small">+ Add Action</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Action Plan</th><th>Owner</th><th>Finding</th><th>Due Date</th><th>Status</th><th>Validation</th></tr></thead><tbody id="actionsTable"></tbody></table></div>
+    </section>
+
+    <section id="reports" class="view">
+      <div class="page-head"><div><p class="eyebrow">Module</p><h1>Report Center</h1><p>Executive reports, engagement reports, ARC packs, and follow-up summaries.</p></div><button class="primary small">Generate Report</button></div>
+      <div id="reportGrid" class="report-grid"></div>
+    </section>
+
+    <section id="admin" class="view">
+      <div class="page-head"><div><p class="eyebrow">Configuration</p><h1>Admin & Metadata</h1><p>Simulated list settings, roles, workflow states, risk rating, and document templates.</p></div></div>
+      <div class="admin-grid">
+        <div class="panel"><h2>Roles</h2><ul><li>CAE / Internal Audit Director</li><li>Audit Manager</li><li>Auditor / Preparer</li><li>Process Owner</li><li>Action Owner</li><li>Audit Committee Viewer</li></ul></div>
+        <div class="panel"><h2>Workflow States</h2><ul><li>Planned</li><li>Planning</li><li>Fieldwork</li><li>Reporting</li><li>Management Response</li><li>Follow-up</li><li>Closed</li></ul></div>
+        <div class="panel"><h2>Core Lists</h2><ul><li>Audit Universe</li><li>Annual Audit Plan</li><li>Engagements</li><li>Risk & Control Matrix</li><li>Audit Programs</li><li>Findings</li><li>Action Plans</li><li>Reports</li></ul></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal"><div class="modal-card"><button id="closeModal" class="close">×</button><div id="modalContent"></div></div></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
